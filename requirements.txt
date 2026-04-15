@@ -1,0 +1,13 @@
+# Core Machine Learning & M4 GPU Acceleration
+tensorflow-macos==2.16.2
+tensorflow-metal==1.2.0
+scikit-learn
+joblib
+
+# Data Manipulation (Numpy fixed version to avoid Keras 3 conflict)
+numpy==1.26.4
+pandas
+
+# Web Dashboard & Visualization
+streamlit
+plotly

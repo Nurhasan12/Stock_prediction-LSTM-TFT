@@ -1,0 +1,21 @@
+# ENV
+venv/
+m4_env/
+.env
+
+# CACHE
+__pycache__/
+*.pyc
+
+# DATA & MODEL (besar)
+data/
+artifacts/
+*.keras
+*.h5
+
+# NOTEBOOK OUTPUT
+notebooks/lstm_checkpoints/
+notebooks/lstm_results/
+
+# FILE RANDOM
+*.png
