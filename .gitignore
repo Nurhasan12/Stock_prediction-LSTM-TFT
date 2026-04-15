@@ -8,8 +8,7 @@ __pycache__/
 *.pyc
 
 # DATA & MODEL (besar)
-data/
-artifacts/
+
 *.keras
 *.h5
 
