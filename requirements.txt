@@ -1,13 +1,24 @@
-# Core Machine Learning & M4 GPU Acceleration
+
+# 1. Core ML & M4 GPU Acceleration (TensorFlow)
 tensorflow-macos==2.16.2
 tensorflow-metal==1.2.0
 scikit-learn
 joblib
 
-# Data Manipulation (Numpy fixed version to avoid Keras 3 conflict)
+# 2. PyTorch & TFT Infrastructure (WAJIB untuk TFT modern)
+# Catatan: TFT lebih stabil & umum digunakan di PyTorch pada Mac M4
+torch
+pytorch-forecasting
+pytorch-lightning
+
+# 3. Data Manipulation & Time Series Specialist
 numpy==1.26.4
 pandas
+statsmodels
+holidays  # Penting untuk TFT dalam mengenali hari libur/event
 
-# Web Dashboard & Visualization
+# 4. Web Dashboard & Visualization
 streamlit
 plotly
+matplotlib
+seaborn

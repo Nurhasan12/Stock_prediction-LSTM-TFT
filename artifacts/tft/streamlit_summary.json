@@ -1,0 +1,41 @@
+{
+  "model": "Temporal Fusion Transformer (TFT)",
+  "tickers": [
+    "ADRO",
+    "BBRI",
+    "TLKM"
+  ],
+  "horizon_days": 7,
+  "lookback_days": 128,
+  "metrics": {
+    "ADRO": {
+      "MAE": 52.2158,
+      "RMSE": 67.682,
+      "MAPE": 2.8606
+    },
+    "BBRI": {
+      "MAE": 120.563,
+      "RMSE": 157.2751,
+      "MAPE": 3.1081
+    },
+    "TLKM": {
+      "MAE": 96.7286,
+      "RMSE": 127.6518,
+      "MAPE": 2.9806
+    }
+  },
+  "artifacts": [
+    "tft_model.ckpt",
+    "training_dataset.pkl",
+    "scalers.pkl",
+    "scale_cols.pkl",
+    "close_stats.pkl",
+    "raw_data.parquet",
+    "split_info.pkl",
+    "test_predictions.csv",
+    "evaluation_metrics.csv",
+    "loss_data.pkl",
+    "vsn_importance.pkl",
+    "config.json"
+  ]
+}
