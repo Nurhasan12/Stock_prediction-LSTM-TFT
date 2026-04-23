@@ -9,7 +9,7 @@
   "max_epochs": 100,
   "gradient_clip_val": 0.1,
   "reduce_on_plateau_patience": 5,
-  "MAX_ENCODER_LENGTH": 128,
+  "MAX_ENCODER_LENGTH": 90,
   "MAX_PREDICTION_LENGTH": 7,
   "TARGET_COL": "close",
   "SCALE_COLS": [

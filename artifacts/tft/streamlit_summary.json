@@ -6,22 +6,22 @@
     "TLKM"
   ],
   "horizon_days": 7,
-  "lookback_days": 128,
+  "lookback_days": 90,
   "metrics": {
     "ADRO": {
-      "MAE": 52.2158,
-      "RMSE": 67.682,
-      "MAPE": 2.8606
+      "MAE": 67.449,
+      "RMSE": 88.9753,
+      "MAPE": 3.6093
     },
     "BBRI": {
-      "MAE": 120.563,
-      "RMSE": 157.2751,
-      "MAPE": 3.1081
+      "MAE": 125.31,
+      "RMSE": 162.8481,
+      "MAPE": 3.2134
     },
     "TLKM": {
-      "MAE": 96.7286,
-      "RMSE": 127.6518,
-      "MAPE": 2.9806
+      "MAE": 91.7631,
+      "RMSE": 118.0816,
+      "MAPE": 2.9661
     }
   },
   "artifacts": [
@@ -36,6 +36,7 @@
     "evaluation_metrics.csv",
     "loss_data.pkl",
     "vsn_importance.pkl",
-    "config.json"
+    "config.json",
+    "tft_predictions.csv"
   ]
 }

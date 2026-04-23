@@ -1704,7 +1704,7 @@ dataset_parameters:
   - per
   variable_groups: null
   weight: null
-dropout: 0.2
+dropout: 0.1
 embedding_labels:
   ticker:
     ADRO: 0
@@ -1715,7 +1715,7 @@ embedding_sizes:
   ticker: !!python/tuple
   - 3
   - 3
-hidden_continuous_size: 32
+hidden_continuous_size: 16
 hidden_continuous_sizes: {}
 hidden_size: 64
 learning_rate: 0.001

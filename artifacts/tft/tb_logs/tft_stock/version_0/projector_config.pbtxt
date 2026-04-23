@@ -1,5 +1,5 @@
 embeddings {
-  tensor_name: "ticker:01881"
-  metadata_path: "01881/ticker/metadata.tsv"
-  tensor_path: "01881/ticker/tensors.tsv"
+  tensor_name: "ticker:02079"
+  metadata_path: "02079/ticker/metadata.tsv"
+  tensor_path: "02079/ticker/tensors.tsv"
 }
