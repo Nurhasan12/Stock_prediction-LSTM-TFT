@@ -4,25 +4,56 @@ import tensorflow as tf
 import plotly.graph_objects as go
 import pandas as pd
 from pathlib import Path
-from utils.helper import load_assets, load_stock_data
+from utils.helper import load_assets
 from sklearn.metrics import mean_absolute_percentage_error, mean_absolute_error
 
 BASE_DIR     = Path(__file__).parent
 ARTIFACT_DIR = (BASE_DIR.parent / "artifacts" / "lstm").resolve()
 
+ALLOWED_TICKERS = {"ADRO", "BBRI", "TLKM"}
+
 # --- HEADER ---
 st.title("LSTM Model Forecasting")
-ticker = st.selectbox("Pilih Saham:", ["ADRO", "BBRI", "TLKM"])
 
-# ── LOAD SAVED PREDICTIONS (untuk metrik test set) ─────────
+# ── UPLOAD CSV ─────────────────────────────────────────────
+uploaded_file = st.file_uploader(
+    "Upload data saham (CSV)", 
+    type=["csv"],
+    help="Nama file harus ADRO.csv, BBRI.csv, atau TLKM.csv"
+)
+
+if uploaded_file is None:
+    st.info("Silakan upload file CSV untuk memulai.")
+    st.stop()
+
+# ── VALIDASI NAMA FILE / TICKER ────────────────────────────
+ticker = Path(uploaded_file.name).stem.upper()
+
+if ticker not in ALLOWED_TICKERS:
+    st.error(
+        f"Ticker **{ticker}** tidak dikenali. "
+        f"Model hanya tersedia untuk 3 saham: {', '.join(ALLOWED_TICKERS)}."
+        f"\n\nPastikan nama file sesuai format: ADRO.csv, BBRI.csv, atau TLKM.csv"
+    )
+    st.stop()
+
+st.success(f"✅ File diterima — Saham: **{ticker}**")
+
+# ── LOAD CSV ───────────────────────────────────────────────
+@st.cache_data
+def load_uploaded_csv(file) -> pd.DataFrame:
+    df = pd.read_csv(file, parse_dates=['date'])
+    df = df.sort_values('date').reset_index(drop=True)
+    return df
+
 @st.cache_data
 def load_lstm_predictions():
     return pd.read_csv(ARTIFACT_DIR / "lstm_predictions.csv", parse_dates=['date'])
 
+df = load_uploaded_csv(uploaded_file)
 lstm_preds = load_lstm_predictions()
 
 # ── DATA HISTORIS ──────────────────────────────────────────
-df = load_stock_data(ticker)
 st.subheader(f"Data Historis: {ticker}")
 fig_hist = go.Figure()
 fig_hist.add_trace(go.Scatter(
@@ -34,7 +65,7 @@ fig_hist.add_trace(go.Scatter(
 st.plotly_chart(fig_hist, use_container_width=True)
 
 # ── TOMBOL VALIDASI ────────────────────────────────────────
-if st.button(f"Jalankan Validasi Prediksi untuk {ticker}"):
+if st.button(f"Jalankan Prediksi {ticker}"):
     try:
         model, s_x, s_y, conf = load_assets(ticker, "lstm")
 
@@ -71,13 +102,8 @@ if st.button(f"Jalankan Validasi Prediksi untuk {ticker}"):
         # ── METRIK EVALUASI ────────────────────────────────
         st.subheader("Metrik Evaluasi")
 
-        tab_lw, tab_horizon = st.tabs([ #tab_full
-            "7 Hari Terakhir",
-            # "Test Set (Overall)",
-            "Per Horizon"
-        ])
+        tab_lw, tab_horizon = st.tabs(["7 Hari Terakhir", "Per Horizon"])
 
-        # hitung metrik 7 hari terakhir dari prediksi live
         actual_vals = actual_last_7['close'].values
         mae_lw  = mean_absolute_error(actual_vals, prediction)
         rmse_lw = np.sqrt(np.mean((actual_vals - prediction) ** 2))
@@ -85,7 +111,6 @@ if st.button(f"Jalankan Validasi Prediksi untuk {ticker}"):
 
         with tab_lw:
             st.caption("Evaluasi pada 7 hari terakhir (periode validasi akhir).")
-
             c1, c2, c3 = st.columns(3)
             c1.metric("MAE (IDR)",  f"{mae_lw:.2f}")
             c2.metric("RMSE (IDR)", f"{rmse_lw:.2f}")
@@ -101,41 +126,8 @@ if st.button(f"Jalankan Validasi Prediksi untuk {ticker}"):
             })
             st.dataframe(comparison_df, use_container_width=True, hide_index=True)
 
-        # with tab_full:
-        #     st.caption("Evaluasi pada keseluruhan test set (7 prediksi per ticker dari lstm_predictions.csv).")
-
-        #     ticker_pred = lstm_preds[lstm_preds['ticker'] == ticker].copy()
-        #     if not ticker_pred.empty:
-        #         a  = ticker_pred['actual'].values
-        #         p  = ticker_pred['predicted'].values
-        #         mae_f  = mean_absolute_error(a, p)
-        #         rmse_f = np.sqrt(np.mean((a - p) ** 2))
-        #         mape_f = mean_absolute_percentage_error(a, p) * 100
-
-        #         c1, c2, c3 = st.columns(3)
-        #         c1.metric("MAE (IDR)",  f"{mae_f:.2f}")
-        #         c2.metric("RMSE (IDR)", f"{rmse_f:.2f}")
-        #         c3.metric("MAPE (%)",   f"{mape_f:.4f}")
-
-        #     st.subheader("Semua Saham — Test Set")
-        #     rows = []
-        #     for t in ["ADRO", "BBRI", "TLKM"]:
-        #         tp = lstm_preds[lstm_preds['ticker'] == t]
-        #         if tp.empty:
-        #             continue
-        #         a = tp['actual'].values
-        #         p = tp['predicted'].values
-        #         rows.append({
-        #             "Ticker":    t,
-        #             "MAE (IDR)": round(mean_absolute_error(a, p), 2),
-        #             "RMSE (IDR)": round(float(np.sqrt(np.mean((a - p) ** 2))), 2),
-        #             "MAPE (%)":  round(mean_absolute_percentage_error(a, p) * 100, 4),
-        #         })
-        #     st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
-
         with tab_horizon:
             st.caption(f"Performa model per step prediksi H1-H7 untuk {ticker}.")
-
             ticker_pred = lstm_preds[lstm_preds['ticker'] == ticker].copy()
             if not ticker_pred.empty and 'horizon' in ticker_pred.columns:
                 ticker_pred = ticker_pred.sort_values('horizon')
