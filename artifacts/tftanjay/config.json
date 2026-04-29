@@ -1,0 +1,64 @@
+{
+  "hidden_size": 64,
+  "attention_head_size": 4,
+  "dropout": 0.2,
+  "hidden_continuous_size": 32,
+  "lstm_layers": 2,
+  "learning_rate": 0.001,
+  "batch_size": 32,
+  "max_epochs": 100,
+  "gradient_clip_val": 0.1,
+  "reduce_on_plateau_patience": 5,
+  "MAX_ENCODER_LENGTH": 90,
+  "MAX_PREDICTION_LENGTH": 7,
+  "TARGET_COL": "close",
+  "SCALE_COLS": [
+    "close",
+    "volume",
+    "ema20",
+    "ema50",
+    "macd_line",
+    "macd_signal",
+    "macd_hist",
+    "rsi14",
+    "vwma14",
+    "eps",
+    "roe",
+    "per"
+  ],
+  "UNKNOWN_REALS": [
+    "close",
+    "volume",
+    "ema20",
+    "ema50",
+    "macd_line",
+    "macd_signal",
+    "macd_hist",
+    "rsi14",
+    "vwma14",
+    "eps",
+    "roe",
+    "per"
+  ],
+  "KNOWN_REALS": [
+    "time_idx",
+    "day_of_week",
+    "month",
+    "day_of_month",
+    "week_of_year",
+    "is_month_start",
+    "is_month_end"
+  ],
+  "STATIC_CATS": [
+    "ticker"
+  ],
+  "TICKERS": [
+    "ADRO",
+    "BBRI",
+    "TLKM"
+  ],
+  "TRAIN_RATIO": 0.7,
+  "VAL_RATIO": 0.15,
+  "TEST_RATIO": 0.15,
+  "SEED": 42
+}

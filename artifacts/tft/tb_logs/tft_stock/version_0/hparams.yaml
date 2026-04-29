@@ -13,7 +13,7 @@ dataset_parameters:
         ADRO: 0
         BBRI: 1
         TLKM: 2
-      classes_vector_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      classes_vector_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - &id001 !!python/name:numpy.ndarray ''
         - !!python/tuple
@@ -44,11 +44,11 @@ dataset_parameters:
       warn: true
     ticker: !!python/object:pytorch_forecasting.data.encoders.NaNLabelEncoder
       add_nan: false
-      classes_:
+      classes_: &id004
         ADRO: 0
         BBRI: 1
         TLKM: 2
-      classes_vector_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      classes_vector_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -81,18 +81,34 @@ dataset_parameters:
   group_ids:
   - ticker
   lags: null
-  max_encoder_length: 128
+  max_encoder_length: 90
   max_prediction_length: 7
-  min_encoder_length: 128
-  min_prediction_idx: 0
+  min_encoder_length: 90
+  min_prediction_idx: !!python/object/apply:numpy.core.multiarray.scalar
+  - !!python/object/apply:numpy.dtype
+    args:
+    - i8
+    - false
+    - true
+    state: !!python/tuple
+    - 3
+    - <
+    - null
+    - null
+    - null
+    - -1
+    - -1
+    - 0
+  - !!binary |
+    AAAAAAAAAAA=
   min_prediction_length: 7
   predict_mode: false
   randomize_length: null
   scalers:
     close_center: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -119,7 +135,7 @@ dataset_parameters:
           - 63
         - false
         - - close_center
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -146,26 +162,13 @@ dataset_parameters:
           - 0
         - false
         - !!binary |
-          fsiXQodHmLw=
+          hRJn7csHmbw=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - &id004 !!python/object/apply:numpy.dtype
-        args:
-        - i8
-        - false
-        - true
-        state: !!python/tuple
-        - 3
-        - <
-        - null
-        - null
-        - null
-        - -1
-        - -1
-        - 0
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -179,8 +182,8 @@ dataset_parameters:
         - *id002
         - false
         - !!binary |
-          NjYIjNeNozw=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+          pFXgdyQGozw=
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -194,13 +197,13 @@ dataset_parameters:
         - *id002
         - false
         - !!binary |
-          olnvXsnlVzk=
+          mtJh+JieVjk=
       with_mean: true
       with_std: true
     close_scale: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -214,7 +217,7 @@ dataset_parameters:
         - *id003
         - false
         - - close_scale
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -230,11 +233,11 @@ dataset_parameters:
         - !!binary |
           PdQov7cF8D8=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -249,7 +252,7 @@ dataset_parameters:
         - false
         - !!binary |
           AAAAAAAA8D8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -263,13 +266,13 @@ dataset_parameters:
         - *id002
         - false
         - !!binary |
-          chzHcRzHpTk=
+          VVVVVVVVpTk=
       with_mean: true
       with_std: true
     day_of_month: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -283,7 +286,7 @@ dataset_parameters:
         - *id003
         - false
         - - day_of_month
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -299,11 +302,11 @@ dataset_parameters:
         - !!binary |
           Wv1ecAdIL0A=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -318,7 +321,7 @@ dataset_parameters:
         - false
         - !!binary |
           xKOCzet4IUA=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -336,9 +339,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     day_of_week: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -352,7 +355,7 @@ dataset_parameters:
         - *id003
         - false
         - - day_of_week
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -368,11 +371,11 @@ dataset_parameters:
         - !!binary |
           6o3AtJOd/z8=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -387,7 +390,7 @@ dataset_parameters:
         - false
         - !!binary |
           QkUag5eg9j8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -405,9 +408,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     ema20: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -421,7 +424,7 @@ dataset_parameters:
         - *id003
         - false
         - - ema20
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -437,11 +440,11 @@ dataset_parameters:
         - !!binary |
           +u5p9XvBrbw=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -456,7 +459,7 @@ dataset_parameters:
         - false
         - !!binary |
           AAAAAAAA8D8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -474,9 +477,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     ema50: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -490,7 +493,7 @@ dataset_parameters:
         - *id003
         - false
         - - ema50
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -506,11 +509,11 @@ dataset_parameters:
         - !!binary |
           1LcCbprjljw=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -525,7 +528,7 @@ dataset_parameters:
         - false
         - !!binary |
           AAAAAAAA8D8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -543,9 +546,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     encoder_length: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -559,7 +562,7 @@ dataset_parameters:
         - *id003
         - false
         - - encoder_length
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -575,11 +578,11 @@ dataset_parameters:
         - !!binary |
           AAAAAAAAAAA=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -594,7 +597,7 @@ dataset_parameters:
         - false
         - !!binary |
           AAAAAAAA8D8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -612,9 +615,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     eps: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -628,7 +631,7 @@ dataset_parameters:
         - *id003
         - false
         - - eps
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -644,11 +647,11 @@ dataset_parameters:
         - !!binary |
           AAAAAAAAAAA=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -663,7 +666,7 @@ dataset_parameters:
         - false
         - !!binary |
           AAAAAAAA8D8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -681,9 +684,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     is_month_end: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -697,7 +700,7 @@ dataset_parameters:
         - *id003
         - false
         - - is_month_end
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -713,11 +716,11 @@ dataset_parameters:
         - !!binary |
           K3hQ4Xbmnj8=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -732,7 +735,7 @@ dataset_parameters:
         - false
         - !!binary |
           Tcf6KqvlxT8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -750,9 +753,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     is_month_start: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -766,7 +769,7 @@ dataset_parameters:
         - *id003
         - false
         - - is_month_start
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -782,11 +785,11 @@ dataset_parameters:
         - !!binary |
           Yap2f/4unT8=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -801,7 +804,7 @@ dataset_parameters:
         - false
         - !!binary |
           6fO86G9MxT8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -819,9 +822,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     macd_hist: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -835,7 +838,7 @@ dataset_parameters:
         - *id003
         - false
         - - macd_hist
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -851,11 +854,11 @@ dataset_parameters:
         - !!binary |
           EJNovq5PYjw=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -870,7 +873,7 @@ dataset_parameters:
         - false
         - !!binary |
           ////////7z8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -888,9 +891,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     macd_line: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -904,7 +907,7 @@ dataset_parameters:
         - *id003
         - false
         - - macd_line
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -920,11 +923,11 @@ dataset_parameters:
         - !!binary |
           3wmC0rMqgbw=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -939,7 +942,7 @@ dataset_parameters:
         - false
         - !!binary |
           AAAAAAAA8D8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -957,9 +960,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     macd_signal: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -973,7 +976,7 @@ dataset_parameters:
         - *id003
         - false
         - - macd_signal
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -989,11 +992,11 @@ dataset_parameters:
         - !!binary |
           roCb5rgFcDw=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1008,7 +1011,7 @@ dataset_parameters:
         - false
         - !!binary |
           AAAAAAAA8D8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1026,9 +1029,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     month: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1042,7 +1045,7 @@ dataset_parameters:
         - *id003
         - false
         - - month
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1058,11 +1061,11 @@ dataset_parameters:
         - !!binary |
           bJXVIvuLGUA=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1077,7 +1080,7 @@ dataset_parameters:
         - false
         - !!binary |
           cv2J8RM8C0A=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1095,9 +1098,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     per: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1111,7 +1114,7 @@ dataset_parameters:
         - *id003
         - false
         - - per
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1127,11 +1130,11 @@ dataset_parameters:
         - !!binary |
           1LcCbprjljw=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1146,7 +1149,7 @@ dataset_parameters:
         - false
         - !!binary |
           AAAAAAAA8D8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1164,9 +1167,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     relative_time_idx: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1180,7 +1183,7 @@ dataset_parameters:
         - *id003
         - false
         - - relative_time_idx
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1196,11 +1199,11 @@ dataset_parameters:
         - !!binary |
           AAAAAAAAAAA=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1215,7 +1218,7 @@ dataset_parameters:
         - false
         - !!binary |
           AAAAAAAA8D8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1233,9 +1236,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     roe: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1249,7 +1252,7 @@ dataset_parameters:
         - *id003
         - false
         - - roe
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1265,11 +1268,11 @@ dataset_parameters:
         - !!binary |
           EJNovq5PUrw=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1284,7 +1287,7 @@ dataset_parameters:
         - false
         - !!binary |
           ////////7z8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1302,9 +1305,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     rsi14: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1318,7 +1321,7 @@ dataset_parameters:
         - *id003
         - false
         - - rsi14
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1334,11 +1337,11 @@ dataset_parameters:
         - !!binary |
           2WBCICcHhLw=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1353,7 +1356,7 @@ dataset_parameters:
         - false
         - !!binary |
           AAAAAAAA8D8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1371,9 +1374,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     time_idx: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1387,7 +1390,7 @@ dataset_parameters:
         - *id003
         - false
         - - time_idx
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1403,11 +1406,11 @@ dataset_parameters:
         - !!binary |
           AAAAAACggkA=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1422,7 +1425,7 @@ dataset_parameters:
         - false
         - !!binary |
           XAbuoTqGdUA=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1440,9 +1443,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     volume: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1456,7 +1459,7 @@ dataset_parameters:
         - *id003
         - false
         - - volume
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1472,11 +1475,11 @@ dataset_parameters:
         - !!binary |
           cqU1lqSZhLw=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1491,7 +1494,7 @@ dataset_parameters:
         - false
         - !!binary |
           AAAAAAAA8D8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1509,9 +1512,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     vwma14: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1525,7 +1528,7 @@ dataset_parameters:
         - *id003
         - false
         - - vwma14
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1541,11 +1544,11 @@ dataset_parameters:
         - !!binary |
           BUHpWZUIuLw=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1560,7 +1563,7 @@ dataset_parameters:
         - false
         - !!binary |
           AAAAAAAA8D8=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1578,9 +1581,9 @@ dataset_parameters:
       with_mean: true
       with_std: true
     week_of_year: !!python/object:sklearn.preprocessing._data.StandardScaler
-      _sklearn_version: 1.6.1
+      _sklearn_version: 1.8.0
       copy: true
-      feature_names_in_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      feature_names_in_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1594,7 +1597,7 @@ dataset_parameters:
         - *id003
         - false
         - - week_of_year
-      mean_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      mean_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1610,11 +1613,11 @@ dataset_parameters:
         - !!binary |
           XgZFwbb/OUA=
       n_features_in_: 1
-      n_samples_seen_: !!python/object/apply:numpy._core.multiarray.scalar
-      - *id004
+      n_samples_seen_: !!python/object/apply:numpy.core.multiarray.scalar
+      - *id002
       - !!binary |
-        +w0AAAAAAAA=
-      scale_: !!python/object/apply:numpy._core.multiarray._reconstruct
+        AAAAAAD2q0A=
+      scale_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1629,7 +1632,7 @@ dataset_parameters:
         - false
         - !!binary |
           oZEDO0+pLUA=
-      var_: !!python/object/apply:numpy._core.multiarray._reconstruct
+      var_: !!python/object/apply:numpy.core.multiarray._reconstruct
         args:
         - *id001
         - !!python/tuple
@@ -1653,30 +1656,17 @@ dataset_parameters:
   target_normalizer: &id005 !!python/object:pytorch_forecasting.data.encoders.EncoderNormalizer
     _method_kwargs: {}
     center: true
-    center_: !!python/object/apply:numpy._core.multiarray.scalar
+    center_: !!python/object/apply:numpy.core.multiarray.scalar
     - *id002
     - !!binary |
-      mNycHYZ3m7w=
+      roCb5rgFoLw=
     max_length: null
     method: standard
     method_kwargs: {}
-    scale_: !!python/object/apply:numpy._core.multiarray.scalar
-    - !!python/object/apply:numpy.dtype
-      args:
-      - f2
-      - false
-      - true
-      state: !!python/tuple
-      - 3
-      - <
-      - null
-      - null
-      - null
-      - -1
-      - -1
-      - 0
+    scale_: !!python/object/apply:numpy.core.multiarray.scalar
+    - *id002
     - !!binary |
-      ATw=
+      AAAAAAAE8D8=
     transformation: null
   time_idx: time_idx
   time_varying_known_categoricals: null
@@ -1704,18 +1694,15 @@ dataset_parameters:
   - per
   variable_groups: null
   weight: null
-dropout: 0.1
+dropout: 0.2
 embedding_labels:
-  ticker:
-    ADRO: 0
-    BBRI: 1
-    TLKM: 2
+  ticker: *id004
 embedding_paddings: []
 embedding_sizes:
   ticker: !!python/tuple
   - 3
   - 3
-hidden_continuous_size: 16
+hidden_continuous_size: 32
 hidden_continuous_sizes: {}
 hidden_size: 64
 learning_rate: 0.001
@@ -1724,7 +1711,7 @@ log_interval: 10
 log_val_interval: 1
 lstm_layers: 2
 mask_bias: -1000000000.0
-max_encoder_length: 128
+max_encoder_length: 90
 monotone_constraints: {}
 optimizer: adam
 optimizer_params: null
