@@ -112,8 +112,8 @@ if st.button(f"Jalankan Prediksi {ticker}"):
         with tab_lw:
             st.caption("Evaluasi pada 7 hari terakhir (periode validasi akhir).")
             c1, c2, c3 = st.columns(3)
-            c1.metric("MAE (IDR)",  f"{mae_lw:.2f}")
-            c2.metric("RMSE (IDR)", f"{rmse_lw:.2f}")
+            c1.metric("MAE",  f"{mae_lw:.2f}")
+            c2.metric("RMSE", f"{rmse_lw:.2f}")
             c3.metric("MAPE (%)",   f"{mape_lw:.4f}")
 
             st.subheader("Detail Perbandingan Harga")
@@ -121,7 +121,7 @@ if st.button(f"Jalankan Prediksi {ticker}"):
                 "Tanggal":        actual_last_7['date'].dt.date.values,
                 "Harga Aktual":   actual_vals,
                 "Harga Prediksi": prediction.round(2),
-                "Selisih (IDR)":  (actual_vals - prediction).round(2),
+                "Selisih":  (actual_vals - prediction).round(2),
                 "MAPE (%)":       (np.abs((actual_vals - prediction) / actual_vals) * 100).round(4),
             })
             st.dataframe(comparison_df, use_container_width=True, hide_index=True)
@@ -137,14 +137,14 @@ if st.button(f"Jalankan Prediksi {ticker}"):
                     mpe = err / row['actual'] * 100
                     h_rows.append({
                         "Horizon": f"H{int(row['horizon'])}",
-                        "MAE (IDR)":  round(err, 2),
+                        "MAE":  round(err, 2),
                         "MAPE (%)":   round(mpe, 4),
                     })
                 h_df = pd.DataFrame(h_rows)
 
                 fig_h = go.Figure()
                 fig_h.add_trace(go.Scatter(
-                    x=h_df['Horizon'], y=h_df['MAE (IDR)'],
+                    x=h_df['Horizon'], y=h_df['MAE'],
                     name='MAE', mode='lines+markers',
                     line=dict(color='#1f77b4', width=2), marker=dict(size=7)
                 ))
@@ -157,7 +157,7 @@ if st.button(f"Jalankan Prediksi {ticker}"):
                 fig_h.update_layout(
                     title=f"Error per Horizon - {ticker}",
                     xaxis=dict(title="Horizon"),
-                    yaxis=dict(title="MAE (IDR)", side='left'),
+                    yaxis=dict(title="MAE", side='left'),
                     yaxis2=dict(title="MAPE (%)", overlaying='y', side='right', showgrid=False),
                     hovermode='x unified',
                     legend=dict(orientation='h', y=1.1),

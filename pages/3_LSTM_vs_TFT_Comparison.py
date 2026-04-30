@@ -339,8 +339,8 @@ if st.button(f"Jalankan Prediksi LSTM + TFT ({ticker})"):
         with col_lstm:
             st.subheader("LSTM")
             c1, c2, c3 = st.columns(3)
-            c1.metric("MAE (IDR)", f"{mae_lstm:.2f}")
-            c2.metric("RMSE (IDR)", f"{rmse_lstm:.2f}")
+            c1.metric("MAE", f"{mae_lstm:.2f}")
+            c2.metric("RMSE", f"{rmse_lstm:.2f}")
             c3.metric("MAPE (%)", f"{mape_lstm:.4f}")
 
             lstm_df = pd.DataFrame(
@@ -356,8 +356,8 @@ if st.button(f"Jalankan Prediksi LSTM + TFT ({ticker})"):
         with col_tft:
             st.subheader("TFT")
             c1, c2, c3 = st.columns(3)
-            c1.metric("MAE (IDR)", f"{mae_tft:.2f}")
-            c2.metric("RMSE (IDR)", f"{rmse_tft:.2f}")
+            c1.metric("MAE", f"{mae_tft:.2f}")
+            c2.metric("RMSE", f"{rmse_tft:.2f}")
             c3.metric("MAPE (%)", f"{mape_tft:.4f}")
 
             tft_df = pd.DataFrame(
@@ -374,8 +374,8 @@ if st.button(f"Jalankan Prediksi LSTM + TFT ({ticker})"):
         summary_df = pd.DataFrame(
             {
                 "Model": ["LSTM", "TFT"],
-                "MAE (IDR)": [round(mae_lstm, 2), round(mae_tft, 2)],
-                "RMSE (IDR)": [round(rmse_lstm, 2), round(rmse_tft, 2)],
+                "MAE": [round(mae_lstm, 2), round(mae_tft, 2)],
+                "RMSE": [round(rmse_lstm, 2), round(rmse_tft, 2)],
                 "MAPE (%)": [round(mape_lstm, 4), round(mape_tft, 4)],
             }
         )
