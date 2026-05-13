@@ -12,10 +12,10 @@ ARTIFACT_DIR = (BASE_DIR.parent / "artifacts" / "lstm").resolve()
 
 ALLOWED_TICKERS = {"ADRO", "BBRI", "TLKM"}
 
-# --- HEADER ---
+#  HEADER 
 st.title("LSTM Model Forecasting")
 
-# ── UPLOAD CSV ─────────────────────────────────────────────
+#  UPLOAD CSV 
 uploaded_file = st.file_uploader(
     "Upload data saham (CSV)", 
     type=["csv"],
@@ -26,7 +26,7 @@ if uploaded_file is None:
     st.info("Silakan upload file CSV untuk memulai.")
     st.stop()
 
-# ── VALIDASI NAMA FILE / TICKER ────────────────────────────
+#  VALIDASI NAMA FILE / TICKER 
 ticker = Path(uploaded_file.name).stem.upper()
 
 if ticker not in ALLOWED_TICKERS:
@@ -39,7 +39,7 @@ if ticker not in ALLOWED_TICKERS:
 
 st.success(f"✅ File diterima — Saham: **{ticker}**")
 
-# ── LOAD CSV ───────────────────────────────────────────────
+#  LOAD CSV 
 @st.cache_data
 def load_uploaded_csv(file) -> pd.DataFrame:
     df = pd.read_csv(file, parse_dates=['date'])
@@ -53,7 +53,7 @@ def load_lstm_predictions():
 df = load_uploaded_csv(uploaded_file)
 lstm_preds = load_lstm_predictions()
 
-# ── DATA HISTORIS ──────────────────────────────────────────
+#  DATA HISTORIS 
 st.subheader(f"Data Historis: {ticker}")
 fig_hist = go.Figure()
 fig_hist.add_trace(go.Scatter(
@@ -64,7 +64,7 @@ fig_hist.add_trace(go.Scatter(
 ))
 st.plotly_chart(fig_hist, use_container_width=True)
 
-# ── TOMBOL VALIDASI ────────────────────────────────────────
+#  TOMBOL VALIDASI 
 if st.button(f"Jalankan Prediksi {ticker}"):
     try:
         model, s_x, s_y, conf = load_assets(ticker, "lstm")
@@ -83,7 +83,7 @@ if st.button(f"Jalankan Prediksi {ticker}"):
 
         st.success(f"Validasi {ticker} Berhasil!")
 
-        # ── VISUALISASI ────────────────────────────────────
+        # ── VISUALISASI 
         fig_val = go.Figure()
         fig_val.add_trace(go.Scatter(
             x=df.tail(60)['date'], y=df.tail(60)['close'],
@@ -99,7 +99,7 @@ if st.button(f"Jalankan Prediksi {ticker}"):
         )
         st.plotly_chart(fig_val, use_container_width=True)
 
-        # ── METRIK EVALUASI ────────────────────────────────
+        # ── METRIK EVALUASI 
         st.subheader("Metrik Evaluasi")
 
         tab_lw, tab_horizon = st.tabs(["7 Hari Terakhir", "Per Horizon"])
@@ -171,6 +171,6 @@ if st.button(f"Jalankan Prediksi {ticker}"):
     except Exception as e:
         st.error(f"Terjadi kesalahan saat loading model/data: {e}")
 
-# --- FOOTER ---
+#  FOOTER 
 st.divider()
 st.caption("LSTM Module - Research Development")

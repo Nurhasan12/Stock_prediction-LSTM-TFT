@@ -21,7 +21,7 @@ ALLOWED_TICKERS = {"ADRO", "BBRI", "TLKM"}
 # --- HEADER ---
 st.title("TFT Model Forecasting")
 
-# ── LOAD CONFIG ────────────────────────────────────────────
+# ── LOAD CONFIG 
 @st.cache_data
 def load_config() -> dict:
     with open(ARTIFACT_DIR / "config.json", "r") as f:
@@ -69,7 +69,7 @@ def load_tft_model() -> TemporalFusionTransformer:
             map_location='cpu'
         )
     finally:
-        torch.load = original_load  # kembalikan ke semula
+        torch.load = original_load  
     
     model = model.to(torch.device('mps'))
     model.eval()
@@ -175,7 +175,7 @@ UNKNOWN_R   = conf["UNKNOWN_REALS"]
 KNOWN_R     = conf["KNOWN_REALS"]
 STATIC_CATS = conf["STATIC_CATS"]
 
-# ── UPLOAD CSV ─────────────────────────────────────────────
+# ── UPLOAD CSV 
 uploaded_file = st.file_uploader(
     "Upload data saham (CSV)",
     type=["csv"],
@@ -186,7 +186,7 @@ if uploaded_file is None:
     st.info("Silakan upload file CSV untuk memulai.")
     st.stop()
 
-# ── VALIDASI NAMA FILE / TICKER ────────────────────────────
+# ── VALIDASI NAMA FILE / TICKER 
 ticker = Path(uploaded_file.name).stem.upper()
 
 if ticker not in ALLOWED_TICKERS:
@@ -200,7 +200,7 @@ if ticker not in ALLOWED_TICKERS:
 
 st.success(f"✅ File diterima — Ticker: **{ticker}**")
 
-# ── LOAD CSV ───────────────────────────────────────────────
+# ── LOAD CSV 
 @st.cache_data
 def load_uploaded_csv(file) -> pd.DataFrame:
     df = pd.read_csv(file, parse_dates=['date'])
@@ -209,7 +209,7 @@ def load_uploaded_csv(file) -> pd.DataFrame:
 
 df = load_uploaded_csv(uploaded_file)
 
-# ── VALIDASI KOLOM CSV ─────────────────────────────────────
+# ── VALIDASI KOLOM CSV 
 required_cols = set(UNKNOWN_R + ['date'])
 missing_cols  = required_cols - set(df.columns)
 if missing_cols:
@@ -219,7 +219,7 @@ if missing_cols:
     )
     st.stop()
 
-# ── DATA HISTORIS ──────────────────────────────────────────
+# ── DATA HISTORIS 
 st.subheader(f"Data Historis: {ticker}")
 fig_hist = go.Figure()
 fig_hist.add_trace(go.Scatter(
@@ -230,14 +230,14 @@ fig_hist.add_trace(go.Scatter(
 ))
 st.plotly_chart(fig_hist, use_container_width=True)
 
-# ── TOMBOL PREDIKSI ────────────────────────────────────────
+# ── TOMBOL PREDIKSI 
 if st.button(f"Jalankan Prediksi {ticker}"):
     try:
         model = load_tft_model()
 
         with st.spinner("Menjalankan prediksi TFT..."):
 
-            # ── SIAPKAN FITUR KALENDER ─────────────────────
+            # ── SIAPKAN FITUR KALENDER 
             df_input = df.copy()
             df_input['ticker']         = ticker
             df_input['day_of_week']    = df_input['date'].dt.dayofweek
@@ -257,7 +257,7 @@ if st.button(f"Jalankan Prediksi {ticker}"):
             predict_df = df_input.tail(MAX_ENCODER + HORIZON).copy().reset_index(drop=True)
             predict_df['time_idx'] = range(len(predict_df))
 
-            # ── BUAT DATASET ───────────────────────────────
+            # ── BUAT DATASET 
             dataset = build_prediction_dataset(model, predict_df)
 
             dataloader = dataset.to_dataloader(train=False, batch_size=1, num_workers=0)
@@ -281,7 +281,7 @@ if st.button(f"Jalankan Prediksi {ticker}"):
 
         st.success(f"✅ Prediksi {ticker} Berhasil!")
 
-        # ── VISUALISASI ────────────────────────────────────
+        # ── VISUALISASI 
         fig = go.Figure()
         fig.add_trace(go.Scatter(
             x=df.tail(60)['date'], y=df.tail(60)[TARGET],
@@ -297,7 +297,7 @@ if st.button(f"Jalankan Prediksi {ticker}"):
         )
         st.plotly_chart(fig, use_container_width=True)
 
-        # ── METRIK EVALUASI ────────────────────────────────
+        # ── METRIK EVALUASI 
         st.subheader("Metrik Evaluasi")
         tab_lw, tab_horizon = st.tabs(["7 Hari Terakhir", "Per Horizon"])
 
@@ -364,8 +364,8 @@ if st.button(f"Jalankan Prediksi {ticker}"):
 
         st.divider()
 
-        # ── VSN ────────────────────────────────────────────
-        st.subheader("Variable Selection Network (VSN) — Kepentingan Variabel")
+        # ── VSN 
+        st.subheader("Variable Selection Network (VSN)")
         st.caption(
             "VSN adalah komponen TFT yang secara otomatis membobot kontribusi setiap variabel input. "
             "Nilai yang lebih besar berarti variabel tersebut lebih berpengaruh terhadap prediksi."
@@ -407,8 +407,8 @@ if st.button(f"Jalankan Prediksi {ticker}"):
             })
             st.dataframe(df_vsn, use_container_width=True, hide_index=True)
 
-        vsn_tab_enc, vsn_tab_dec, vsn_tab_static = st.tabs([
-            "Encoder (Past)", "Decoder (Future)", "Static"
+        vsn_tab_enc, vsn_tab_dec = st.tabs([
+            "Encoder (Past)", "Decoder (Future)"
         ])
 
         with vsn_tab_enc:
@@ -419,13 +419,13 @@ if st.button(f"Jalankan Prediksi {ticker}"):
             st.caption("Variabel future known (kalender/waktu) yang digunakan decoder.")
             plot_vsn_bar(vsn_data['decoder'], "VSN Decoder — Future Known Variables", '#FF9800', 'vsn_dec')
 
-        with vsn_tab_static:
-            st.caption("Variabel statis yang digunakan TFT untuk mengkondisikan konteks per saham.")
-            plot_vsn_bar(vsn_data['static'], "VSN Static — Static Covariates", '#9C27B0', 'vsn_static')
+        # with vsn_tab_static:
+        #     st.caption("Variabel statis yang digunakan TFT untuk mengkondisikan konteks per saham.")
+        #     plot_vsn_bar(vsn_data['static'], "VSN Static — Static Covariates", '#9C27B0', 'vsn_static')
 
     except Exception as e:
         st.error(f"Terjadi kesalahan: {e}")
 
-# ── FOOTER ────────────────────────────────────────────────
+# ── FOOTER 
 st.divider()
 st.caption("TFT Module - Research Development")

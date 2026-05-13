@@ -12,14 +12,14 @@ st.set_page_config(
     initial_sidebar_state='expanded',
 )
 
-# ── Sidebar ───────────────────────────────────────────────────────────────────
+#  Sidebar 
 # with st.sidebar:
 #     st.title('Stock Forecast')
 #     st.caption('BBRI · TLKM · ADRO')
 #     st.divider()
 #     st.caption('Deep Learning · PyTorch Forecasting')
 
-# ── Home Page ─────────────────────────────────────────────────────────────────
+#  Home Page 
 st.title("Stock Forecast Dashboard")
 st.caption("Prediksi Harga Saham dengan Deep Learning — LSTM vs Temporal Fusion Transformer")
 st.divider()
@@ -58,4 +58,4 @@ with col_c:
 
 st.divider()
 st.info("💡 **Tips:** Gunakan navigasi di sidebar untuk mengeksplorasi prediksi dari masing-masing model serta membandingkan performanya.")
-st.caption("LSTM Module · TFT Module · Comparison (DM Test)")
+st.caption("LSTM Module · TFT Module")
